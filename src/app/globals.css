@@ -1676,3 +1676,128 @@ textarea.input {
     height: auto;
   }
 }
+
+/* =========================
+   Physique ("The other build")
+   No container: big photos straight on the page, light grade,
+   warm glow underneath. Full colour + zoom on hover.
+========================= */
+
+#training {
+  scroll-margin-top: 72px;
+}
+
+.phy {
+  --phy-gold: #a8842f;
+
+  display: grid;
+  gap: 24px;
+  padding: 24px 0 32px;
+}
+
+[data-theme="dark"] .phy {
+  --phy-gold: #e0c36a;
+}
+
+@media (min-width: 900px) {
+  .phy {
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 2fr);
+    align-items: end;
+    gap: 40px;
+    padding: 40px 0 56px;
+  }
+}
+
+.phyLabel {
+  margin: 0 0 12px;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--phy-gold);
+}
+
+.phyTitle {
+  margin: 0;
+  font-size: clamp(2.25rem, 4.4vw, 3.5rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  color: var(--text);
+}
+
+.phyPhotos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .phyPhotos {
+    gap: 24px;
+  }
+}
+
+.phyShot {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  aspect-ratio: 4 / 5;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 40px 80px -36px rgba(150, 95, 35, 0.55),
+    0 18px 36px -18px rgba(0, 0, 0, 0.35);
+}
+
+@media (min-width: 900px) {
+  .phyShot {
+    border-radius: 26px;
+  }
+
+  .phyShot:nth-child(2) {
+    margin-top: 64px;
+  }
+}
+
+.phyShot:nth-child(2) {
+  margin-top: 32px;
+}
+
+.phyShot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.92) contrast(1.1) brightness(0.97);
+  transform: scale(1.01);
+  transition: filter 700ms ease, transform 900ms cubic-bezier(0.16, 0.8, 0.2, 1);
+}
+
+/* Light falloff toward the edges and bottom */
+.phyShot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(100% 80% at 50% 30%, transparent 55%, rgba(10, 8, 6, 0.35) 100%),
+    linear-gradient(0deg, rgba(10, 8, 6, 0.35) 0%, transparent 30%);
+  transition: opacity 700ms ease;
+}
+
+.phyShot:hover img {
+  filter: saturate(1.05) contrast(1.06) brightness(1.02);
+  transform: scale(1.05);
+}
+
+.phyShot:hover::after {
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phyShot img,
+  .phyShot::after {
+    transition: none;
+  }
+}
