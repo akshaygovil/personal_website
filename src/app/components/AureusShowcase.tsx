@@ -1,249 +1,135 @@
 // components/AureusShowcase.tsx
+import Image from "next/image";
 
-type AureusShowcaseProps = {
-  physiqueImage?: string;
-  screenshots?: [string, string, string];
-};
+const PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=com.aureus.app";
+const SITE_URL = "https://www.aureus.fit";
 
-export function AureusShowcase({
-  physiqueImage = "/physique.jpg",
-  screenshots = [
-    "/1.png",
-    "/2.png",
-    "/3.png",
-  ],
-}: AureusShowcaseProps) {
+const FEATURES = [
+  { label: "Muscle heatmaps", tone: "red" },
+  { label: "1RM predictions", tone: "gold" },
+  { label: "Weekly AI reviews", tone: "blue" },
+  { label: "Achievement timeline", tone: "green" },
+] as const;
+
+const PHONES = [
+  {
+    src: "/aureus/heatmap.png",
+    alt: "Aureus training frequency screen with a front and back muscle heatmap",
+    position: "left",
+  },
+  {
+    src: "/aureus/logging.png",
+    alt: "Aureus logging a pull day: deadlift warm-up sets ticked off, working sets still to go",
+    position: "center",
+  },
+  {
+    src: "/aureus/timeline.png",
+    alt: "Aureus achievement timeline with a DOTS score milestone, a bodyweight goal and the 1000 lb club",
+    position: "right",
+  },
+] as const;
+
+export function AureusShowcase() {
   return (
-    <section className="section sectionHalo" id="aureus">
+    <section className="section" id="aureus">
       <div className="container">
         <div className="sectionContent">
-          <div className="featureCard">
-            {/* --------------------------------
-               Header
-            -------------------------------- */}
-            <div style={{ display: "grid", gap: "var(--block-gap)" }}>
-              <span className="sectionLabel">Aureus</span>
+          <article className="aur">
+            <div className="aurCopy">
+              <div className="aurBrand">
+                <Image
+                  src="/aureus/icon.png"
+                  alt=""
+                  width={44}
+                  height={44}
+                  className="aurIcon"
+                />
+                <div>
+                  <p className="aurName">Aureus</p>
+                  <p className="aurKind">Strength training app</p>
+                </div>
+              </div>
 
-              <h2 className="h2">
-                Built from real training,
-                <br />
-                not assumptions.
+              <h2 className="aurTitle">
+                Training, with <span className="aurGold">intention.</span>
               </h2>
 
-              <p className="p-lg">
-                Aureus is an AI-powered training system for lifters who care about
-                progression — because it was built by one.
+              <p className="aurText">
+                An app I designed and built. It logs every set, maps your volume
+                across every muscle, and turns your training history into clear
+                weekly feedback on what to change.
               </p>
+
+              <ul className="aurChips">
+                {FEATURES.map((f) => (
+                  <li key={f.label} data-tone={f.tone}>
+                    {f.label}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="aurActions">
+                <a
+                  className="aurBtn"
+                  href={PLAY_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Get it on Google Play
+                </a>
+                <a
+                  className="aurLink"
+                  href={SITE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  aureus.fit <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </div>
 
-            {/* --------------------------------
-               Physique proof
-            -------------------------------- */}
-            <div
-              className="blockGapLg"
-              style={{ display: "grid", gap: "var(--block-gap)" }}
-            >
-              <ImageCard>
-                <img
-                  src={physiqueImage}
-                  alt="Experienced lifter physique"
-                  style={{ width: "100%", height: "auto", display: "block" }}
+            <div className="aurStage">
+              {PHONES.map((p) => (
+                <div key={p.src} className="aurPhone" data-pos={p.position}>
+                  <div className="aurScreen">
+                    <Image
+                      src={p.src}
+                      alt={p.alt}
+                      fill
+                      sizes="(max-width: 900px) 40vw, 260px"
+                    />
+                  </div>
+                  <Image
+                    src="/aureus/frame.png"
+                    alt=""
+                    fill
+                    className="aurFrame"
+                    sizes="(max-width: 900px) 40vw, 260px"
+                  />
+                </div>
+              ))}
+
+              <div className="aurInsight" aria-hidden="true">
+                <p className="aurInsightLabel">Focus for next week</p>
+                <p className="aurInsightBody">
+                  Add 5+ sets of long-head biceps work to rebalance your arms.
+                </p>
+              </div>
+
+              <div className="aurTimer" aria-hidden="true">
+                <Image
+                  src="/aureus/rest-timer.png"
+                  alt=""
+                  width={626}
+                  height={866}
+                  sizes="150px"
                 />
-              </ImageCard>
-
-              <p className="p-sm">
-                Years of structured hypertrophy and strength training informed
-                every design decision.
-              </p>
+              </div>
             </div>
-
-            {/* --------------------------------
-               Philosophy
-            -------------------------------- */}
-            <div
-              className="blockGapXl"
-              style={{ display: "grid", gap: "var(--block-gap)" }}
-            >
-              <p className="p-lg">
-                Most fitness apps are built to log workouts.
-              </p>
-
-              <p className="p">
-                Aureus was built to understand them.
-              </p>
-
-              <p className="p">
-                Volume, load, sets, reps, rest, fatigue, and progression —
-                captured over time and interpreted the way experienced lifters
-                already think.
-              </p>
-            </div>
-
-            {/* --------------------------------
-               Screenshots (horizontal row)
-            -------------------------------- */}
-<div
-  className="blockGapXl"
-  style={{
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    gap: "var(--block-gap)",
-    width: "100%",
-  }}
->
-  <div
-    style={{
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "flex-start",
-      gap: "clamp(16px, 4vw, 48px)", // scales nicely
-      width: "100%",
-    }}
-  >
-    <Screenshot
-      image={screenshots[0]}
-      title="Training clarity"
-      description="Sessions broken down into what actually matters."
-    />
-
-    <Screenshot
-      image={screenshots[1]}
-      title="Progression over time"
-      description="Patterns emerge automatically as data compounds."
-    />
-
-    <Screenshot
-      image={screenshots[2]}
-      title="Intelligent feedback"
-      description="Stagnation, overload, and recovery signals surfaced."
-    />
-  </div>
-
-  <p
-    className="p-sm"
-    style={{
-      maxWidth: 560,
-      textAlign: "center",
-    }}
-  >
-    A calm, focused interface designed to stay out of the way during training —
-    while still surfacing insight when it matters.
-  </p>
-</div>
-
-            {/* --------------------------------
-               Features
-            -------------------------------- */}
-            <div
-              className="blockGapLg"
-              style={{ display: "grid", gap: "var(--block-gap-lg)" }}
-            >
-              <Feature>
-                Offline-first and instant — zero lag during training.
-              </Feature>
-
-              <Feature>
-                Designed specifically for hypertrophy and strength.
-              </Feature>
-
-              <Feature>
-                Intelligence layered on top of real training data.
-              </Feature>
-            </div>
-
-            {/* --------------------------------
-               CTA
-            -------------------------------- */}
-            <div
-              className="blockGapXl"
-              style={{
-                display: "flex",
-                gap: "var(--block-gap)",
-                flexWrap: "wrap",
-              }}
-            >
-              <a className="btn btnPrimary" href="#">
-                Explore Aureus
-              </a>
-
-              <a className="btn" href="#">
-                Read the philosophy
-              </a>
-            </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
-  );
-}
-
-/* --------------------------------
-   Helpers
--------------------------------- */
-
-function ImageCard({ children }: { children: React.ReactNode }) {
-  return (
-    <div
-      style={{
-        borderRadius: "var(--radius-lg)",
-        overflow: "hidden",
-        border: "1px solid var(--border)",
-        boxShadow: "var(--shadow)",
-      }}
-    >
-      {children}
-    </div>
-  );
-}
-
-function Screenshot({
-  image,
-  title,
-  description,
-  offset,
-}: {
-  image: string;
-  title: string;
-  description: string;
-  offset?: boolean;
-}) {
-  return (
-    <div
-      style={{
-        display: "grid",
-        gap: 10,
-        width: 260,
-        marginTop: offset ? 24 : 0,
-      }}
-    >
-      <ImageCard>
-        <img
-          src={image}
-          alt={title}
-          style={{ width: "100%", height: "auto", display: "block" }}
-        />
-      </ImageCard>
-
-      <div style={{ display: "grid", gap: 4 }}>
-        <strong style={{ fontSize: 13 }}>{title}</strong>
-        <p className="p-sm">{description}</p>
-      </div>
-    </div>
-  );
-}
-
-function Feature({ children }: { children: React.ReactNode }) {
-  return (
-    <div
-      style={{
-        paddingLeft: 14,
-        borderLeft: "2px solid var(--accent)",
-        fontSize: 15,
-        lineHeight: 1.6,
-      }}
-    >
-      {children}
-    </div>
   );
 }

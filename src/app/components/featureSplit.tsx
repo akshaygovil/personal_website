@@ -35,9 +35,6 @@ export function FeatureSplit(props: FeatureSplitProps) {
               </ul>
 
               <div style={{ marginTop: 22, display: "flex", gap: 10, flexWrap: "wrap" }}>
-                <a className="btn btnPrimary" href="#contact">
-                  Get in touch
-                </a>
                 <a className="btn" href="#work">
                   See case studies
                 </a>
